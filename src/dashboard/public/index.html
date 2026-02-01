@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omo Metrics Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <h1>🔮 Omo Metrics</h1>
+      </div>
+      <div class="header-actions">
+        <span class="last-updated" id="lastUpdated">Last updated: --</span>
+        <button class="btn-refresh" id="refreshBtn">↻ Refresh</button>
+      </div>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="summary-cards">
+      <div class="card card-primary">
+        <div class="card-icon">💰</div>
+        <div class="card-content">
+          <span class="card-label">Total TVL</span>
+          <span class="card-value" id="totalTvl">$--</span>
+          <span class="card-change positive" id="tvlChange">--</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <div class="card-content">
+          <span class="card-label">Active Vaults</span>
+          <span class="card-value" id="vaultCount">--</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">👥</div>
+        <div class="card-content">
+          <span class="card-label">Daily Active Users</span>
+          <span class="card-value" id="dauCount">--</span>
+          <span class="card-change" id="dauChange">--</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <div class="card-content">
+          <span class="card-label">Avg APY</span>
+          <span class="card-value" id="avgApy">--%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <main class="main-grid">
+      <!-- TVL Chart -->
+      <section class="panel panel-wide">
+        <div class="panel-header">
+          <h2>TVL Over Time</h2>
+          <div class="panel-actions">
+            <button class="btn-period active" data-period="7d">7D</button>
+            <button class="btn-period" data-period="30d">30D</button>
+            <button class="btn-period" data-period="90d">90D</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="tvlChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Vault Breakdown -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Vault Breakdown</h2>
+        </div>
+        <div class="vault-list" id="vaultList">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- User Activity Chart -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>User Activity</h2>
+        </div>
+        <div class="chart-container">
+          <canvas id="userActivityChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Volume Chart -->
+      <section class="panel panel-wide">
+        <div class="panel-header">
+          <h2>Deposit/Withdrawal Volume</h2>
+        </div>
+        <div class="chart-container">
+          <canvas id="volumeChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Whale Movements -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>🐋 Recent Whale Movements</h2>
+        </div>
+        <div class="whale-list" id="whaleList">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Chain Distribution -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>TVL by Chain</h2>
+        </div>
+        <div class="chart-container chart-small">
+          <canvas id="chainChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Omo Metrics Dashboard • Real-time DeFi Analytics</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
