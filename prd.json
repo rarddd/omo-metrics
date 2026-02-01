@@ -1,0 +1,101 @@
+{
+  "project": "Omo Metrics Dashboard",
+  "branchName": "ralph/omo-metrics",
+  "description": "Real-time dashboard for Omo vault metrics: TVL, APY, user activity",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Create project structure",
+      "description": "As a developer, I want structured metrics storage",
+      "acceptanceCriteria": [
+        "Create data/metrics/, data/vaults/, data/users/",
+        "Create src/core/, src/collectors/, src/dashboard/",
+        "Define Vault, VaultMetrics, UserActivity interfaces",
+        "Create package.json with TypeScript setup",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Build vault metrics collector",
+      "description": "As Ali, I want vault data collected automatically",
+      "acceptanceCriteria": [
+        "Create src/collectors/vaults.ts with collectVaultMetrics()",
+        "Fetch TVL per vault from on-chain or API",
+        "Calculate current APY",
+        "Track deposit/withdrawal volume",
+        "Store in data/vaults/{vault_id}_{date}.json",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Build user activity tracker",
+      "description": "As Ali, I want to see user activity metrics",
+      "acceptanceCriteria": [
+        "Create src/collectors/users.ts with collectUserActivity()",
+        "Track: daily active users, new depositors, churned users",
+        "Calculate retention metrics",
+        "Identify whale movements (>$10k)",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Create dashboard backend",
+      "description": "As a developer, I want an API for the dashboard",
+      "acceptanceCriteria": [
+        "Create src/dashboard/server.ts with Express",
+        "Endpoints: GET /api/vaults, GET /api/metrics, GET /api/users",
+        "Add real-time WebSocket updates",
+        "Server on port 3941",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Create dashboard frontend",
+      "description": "As Ali, I want a visual metrics dashboard",
+      "acceptanceCriteria": [
+        "Create src/dashboard/public/ with index.html, app.js, styles.css",
+        "Show total TVL prominently",
+        "Show per-vault breakdown with APY",
+        "Show user activity charts",
+        "Dark mode, mobile responsive",
+        "Verify in browser",
+        "Typecheck passes"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Create Telegram alerts for metrics",
+      "description": "As Ali, I want alerts on significant metric changes",
+      "acceptanceCriteria": [
+        "Create src/alerts/metrics.ts with checkMetricAlerts()",
+        "Alert if TVL drops >5% in 1h",
+        "Alert if new whale deposit >$50k",
+        "Alert if APY changes significantly",
+        "Send via Telegram with context",
+        "Typecheck passes"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
